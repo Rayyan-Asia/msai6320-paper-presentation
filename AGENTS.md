@@ -43,7 +43,9 @@ So the minimum viable demo is a Tower of Hanoi simulator and move validator plus
 
 - [ ] Get instructor approval for this paper and confirm it is registered on the course sheet (registration deadline was Nov 8, 2026; check status).
 - [ ] Find out the scheduled presentation date.
-- [ ] Check whether the authors released code or puzzle simulators (none found in the PDF text; check the arXiv page). If none, write our own simulators.
+- [ ] Check the arXiv page for official code (none found in the PDF text or one web search).
+- [x] Get puzzle simulators: third-party Apache-2.0 code in `third_party/illusion_of_thinking/`; Hanoi run script in `experiments/run_hanoi.py` (dry run and plotting verified on the Mac).
+- [ ] Run the small-model experiment on the Windows laptop (RTX 3060, 6 GB), following `WINDOWS_SETUP.md`. Not yet run with a real model.
 - [ ] Create the notebook skeleton with the five required sections.
 - [ ] Write the introduction and background.
 - [ ] Write the methodology (puzzle definitions, complexity measures, how answers and reasoning traces are verified).

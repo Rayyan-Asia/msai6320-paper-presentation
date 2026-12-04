@@ -15,19 +15,19 @@ Course MSAI6320 (NLP), instructor Dr. Ahmed Shawahna, team of two students.
 - Constraint: runs on the user's laptop or Google Colab (the user mentioned a Colab Pro account).
 
 ## Resume here
-Build the presentation notebook in this repo (not started):
-1. Check arXiv 2506.06941 for an official code/data release (none found in the extracted PDF text).
-2. Create the `.ipynb` skeleton with the five required sections. Read `Paper Presentation.pdf` for content (`pdftotext` is at `/opt/homebrew/bin/pdftotext`; extract into the session scratchpad). Read the methodology and appendix properly; only parts have been read so far.
-3. Minimum demo: Tower of Hanoi simulator and move validator, plus a plot of optimal solution length (2^n - 1) vs number of disks. Optional: one small open model on Colab run through the validator.
-4. Then the remaining unchecked items in `AGENTS.md` (writing, timing run-through, `requirements.txt`, ITC submission).
+Work continues on the user's Windows laptop (NVIDIA RTX 3060, 6 GB). Paths in this file that start with `/Users/Rayyan` are on the Mac; on Windows use the cloned repo.
+1. Follow `WINDOWS_SETUP.md`: setup, `--dry-run`, short test, then the full run. No real model has been run yet.
+2. Create the `.ipynb` skeleton with the five required sections and load `results/hanoi.csv` into it. Read the methodology and appendix of `Paper Presentation.pdf` properly (only parts read so far); compare its prompts and settings with the third-party code.
+3. Then the remaining unchecked items in `AGENTS.md`.
 
-Early in the session, also ask the user for the presentation date and whether the paper is approved (see "Open questions"). Neither blocks the notebook.
+Early on, ask the user for the presentation date and whether the paper is approved.
 
 ## Done
 - Paper candidates searched and compared; the user chose the Apple paper for the presentation and the email politeness paper for the project. The earlier `candidate_papers.md` and `comparison.md` were deleted by the user.
 - Two public GitHub repos created, local folders initialised, files and `AGENTS.md` pushed. Verified by `git fetch` and `git status` on 2026-12-04: both clean and level with `origin/main` (before the HANDOFF.md files were written).
 - Read the lecture recording page in Notion for presentation guidance and added a scope section to this repo's `AGENTS.md`.
-- No notebook, code, or README content has been written. Both READMEs are GitHub auto-generated stubs.
+- Added third-party puzzle code (NeurometricAI/illusion-of-thinking, Apache-2.0, unmodified) in `third_party/`, `experiments/run_hanoi.py`, `requirements.txt` and `WINDOWS_SETUP.md`. Dry run (optimal solver instead of a model) and plotting verified on the Mac; not tried on Windows or with Ollama. The run script joins multi-line move lists because the upstream parser only reads one line.
+- No notebook or README content has been written. Both READMEs are GitHub auto-generated stubs.
 
 ## Decisions and reasons
 - Presentation paper: Apple (easiest to understand and demo). Project paper: email politeness. This replaced earlier plans to use one paper for both (which is allowed).
@@ -45,12 +45,10 @@ Early in the session, also ask the user for the presentation date and whether th
 - Scheduled presentation date (unknown; may be close, it is now December).
 - Has the instructor approved the Apple paper, and was it registered on the course sheet? The registration deadline was 2026-11-08.
 - Is the project paper confirmed with the instructor and teammate?
-- Laptop chip and RAM (asked, never answered); needed only to judge local inference.
 - Should teammate be added as a collaborator on the repos? (Asked, not answered.)
-- Should the `HANDOFF.md` commits be pushed to the public repos?
 
 ## Current state
-- Both repos: `HANDOFF.md` committed locally, not pushed when committed (check `git status -sb`). The HEAD shas in the headers are the commits before the handoff commits.
+- Both repos were committed and pushed at the user's request so work can continue on the Windows laptop. `.handoff/` is local to the Mac and is not on GitHub, so the Notion lecture link is unavailable on other devices unless the user shares it.
 - No background processes, servers, agents or scheduled wakeups.
 - `gh` CLI is logged in as `Rayyan-Asia`.
 
@@ -58,6 +56,10 @@ Early in the session, also ask the user for the presentation date and whether th
 **Apple paper (read: abstract, introduction, parts of the setup; not all 39 pages).** Four puzzles: Tower of Hanoi, Checker Jumping, River Crossing, Blocks World. Checks final answers and reasoning traces with simulators. Claims: accuracy collapse beyond a complexity threshold; reasoning tokens rise then fall; three regimes (standard models better at low complexity, reasoning models at medium, both fail at high). Models include Claude 3.7 Sonnet thinking/non-thinking, DeepSeek-R1/V3, o3-mini. Public rebuttals exist (from background knowledge, not checked in this work; find and cite them before using in critical analysis).
 
 **Feasibility (judgement, not tested).** Simulators are roughly 50-100 lines each and run on a laptop. Hanoi at 10 disks needs 1,023 moves, so long generations are the compute cost. Suggested small models: Qwen3 (about 0.6-4B, thinking on/off), DeepSeek-R1-distill 1.5B; 4-8B on Colab Pro L4/A100, vLLM helps. Small models will likely collapse at low complexity.
+
+**Official code.** One web search found no official Apple repository. Other third-party follow-up: https://github.com/11inaki11/Rethinking-The-Illusion-of-Thinking (no license; Gemini/DeepSeek), paper https://arxiv.org/pdf/2507.01231 ; critique https://www.seangoedecke.com/illusion-of-thinking/
+
+**Third-party code used.** https://github.com/NeurometricAI/illusion-of-thinking
 
 **Lecture Q&A.** The Notion transcript is a rough, garbled machine transcript; only the clear parts were used (summarised under "Decisions and reasons"). Full dump saved at `/Users/Rayyan/.claude/projects/-Users-Rayyan-Documents-Masters-NLP--Research/dd12648e-349d-4fe5-bff5-c3ed0a580301/tool-results/mcp-notion-API-retrieve-page-markdown-1795459435598.txt` (may not persist). It can be re-fetched with the `mcp__notion__API-retrieve-page-markdown` tool, using the page id in `.handoff/private-links.md` (local only).
 
@@ -104,4 +106,4 @@ No published Artifact pages or Claude Docs. Living documents:
 ## Commands
 - Check state: `git -C "/Users/Rayyan/Documents/Masters/NLP /Research/msai6320-paper-presentation" status -sb`
 - Extract paper text: `pdftotext "Paper Presentation.pdf" <scratchpad>/paper.txt`
-- No build or test setup exists yet.
+- Pipeline check: `python experiments/run_hanoi.py --dry-run`; full setup in `WINDOWS_SETUP.md`.
