@@ -5,6 +5,7 @@ import csv
 import json
 import re
 import sys
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -12,7 +13,7 @@ sys.path.insert(0, str(ROOT / "third_party" / "illusion_of_thinking"))
 
 from puzzles import TowersOfHanoi  # noqa: E402
 
-FIELDS = ["model", "think", "n", "trial", "solved", "done_reason", "output_tokens", "detail"]
+FIELDS = ["model", "think", "n", "trial", "solved", "done_reason", "output_tokens", "seconds", "detail"]
 
 
 def flatten_moves(text):
@@ -89,14 +90,26 @@ def main():
     parser.add_argument("--num-ctx", type=int, default=16384)
     parser.add_argument("--num-predict", type=int, default=12000)
     parser.add_argument("--temperature", type=float, default=0.6)
+    parser.add_argument("--think", choices=["both", "on", "off"], default="both",
+                        help="qwen3:4b cannot disable thinking, so use on; qwen3:4b-instruct: off")
+    parser.add_argument("--retry-cutoffs", action="store_true",
+                        help="only rerun cases cut off in results/hanoi.csv; writes results/hanoi_retry.*")
     parser.add_argument("--dry-run", action="store_true", help="use the optimal solver instead of a model")
     args = parser.parse_args()
+    if args.retry_cutoffs and (ROOT / "results" / "skip_retries").exists():
+        print("retries skipped: results/skip_retries exists", flush=True)
+        return
     if args.dry_run:
         args.model = "optimal-solver"
 
     out_dir = ROOT / "results"
     out_dir.mkdir(exist_ok=True)
-    name = "dry_run" if args.dry_run else "hanoi"
+    name = "dry_run" if args.dry_run else "hanoi_retry" if args.retry_cutoffs else "hanoi"
+    cut = set()
+    if args.retry_cutoffs:
+        with open(out_dir / "hanoi.csv", newline="") as f:
+            cut = {(r["model"], r["think"], r["n"], r["trial"]) for r in csv.DictReader(f)
+                   if r["solved"] != "True" and r["done_reason"] == "length"}
     csv_path = out_dir / f"{name}.csv"
     traces_path = out_dir / f"{name}_traces.jsonl"
 
@@ -111,19 +124,22 @@ def main():
         if is_new:
             writer.writeheader()
         for n in range(args.min_disks, args.max_disks + 1):
-            for think in (False, True):
+            for think in {"both": (False, True), "on": (True,), "off": (False,)}[args.think]:
                 for trial in range(args.trials):
                     if (args.model, str(think), str(n), str(trial)) in done:
                         continue
+                    if args.retry_cutoffs and (args.model, str(think), str(n), str(trial)) not in cut:
+                        continue
                     puzzle = TowersOfHanoi(n)
+                    start = time.time()
                     content, thinking, done_reason, tokens = ask(args, puzzle, think, trial)
                     solved, detail = puzzle.evaluate(flatten_moves(content))
-                    row = dict(zip(FIELDS, [args.model, think, n, trial, solved, done_reason, tokens, detail]))
+                    row = dict(zip(FIELDS, [args.model, think, n, trial, solved, done_reason, tokens, round(time.time() - start, 1), detail]))
                     writer.writerow(row)
                     f.flush()
                     traces.write(json.dumps({**row, "content": content, "thinking": thinking}) + "\n")
                     traces.flush()
-                    print(f"n={n} think={think} trial={trial} solved={solved} ({done_reason}, {tokens} tokens)")
+                    print(f"n={n} think={think} trial={trial} solved={solved} ({done_reason}, {tokens} tokens)", flush=True)
 
     plot(csv_path)
 

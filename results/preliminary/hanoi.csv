@@ -1,0 +1,7 @@
+model,think,n,trial,solved,done_reason,output_tokens,detail
+qwen3:4b,False,1,0,True,stop,398,Solved in 1 moves.
+qwen3:4b,True,1,0,True,stop,666,Solved in 1 moves.
+qwen3:4b,False,2,0,True,stop,3092,Solved in 3 moves.
+qwen3:4b,True,2,0,True,stop,3453,Solved in 3 moves.
+qwen3:4b,False,3,0,True,stop,3126,Solved in 7 moves.
+qwen3:4b,True,3,0,True,stop,3558,Solved in 7 moves.

@@ -1,0 +1,11 @@
+model,think,n,trial,solved,done_reason,output_tokens,seconds,detail
+qwen3:4b,True,4,0,True,stop,9428,457.6,Solved in 15 moves.
+qwen3:4b,True,4,2,True,stop,10654,530.3,Solved in 15 moves.
+qwen3:4b,True,4,4,True,stop,9094,431.9,Solved in 15 moves.
+qwen3:4b,True,5,0,False,stop,17242,1035.2,Failed to complete moves. Error: From peg 1 does not contain disk 1
+qwen3:4b,True,5,1,False,stop,14633,819.8,Failed to complete moves. Error: From peg 0 does not contain disk 4
+qwen3:4b,True,5,2,False,stop,14861,837.2,Failed to complete moves. Error: Cannot place disk 4 on top of disk 1
+qwen3:4b,True,5,3,False,stop,14638,818.3,Failed to complete moves. Error: Cannot place disk 2 on top of disk 1
+qwen3:4b,True,5,4,False,stop,11468,586.7,Failed to complete moves. Error: From peg 1 does not contain disk 1
+qwen3:4b-instruct,False,4,0,True,stop,2605,108.5,Solved in 15 moves.
+qwen3:4b-instruct,False,5,0,False,stop,7376,331.2,Failed to complete moves. Error: Cannot place disk 3 on top of disk 1

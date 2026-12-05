@@ -1,1 +1,4 @@
 results/dry_run*
+.venv/
+__pycache__/
+.handoff/
