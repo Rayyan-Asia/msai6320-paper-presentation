@@ -17,13 +17,13 @@ Course MSAI6320 (NLP), instructor Dr. Ahmed Shawahna, team of two students.
 ## Resume here
 Work continues on the user's Windows laptop. Paths in this file that start with `/Users/Rayyan` are on the Mac.
 1. The experiment is finished (160/160 main runs, 2026-12-05 13:30). Do not rerun models; analyse `results/export/`.
-2. Build the presentation notebook (requested by the user on 2026-12-05): five required sections (see `AGENTS.md`), load `results/export/`, include the deviations-from-paper table and the move replay. Read the methodology and appendix of `Paper Presentation.pdf` properly (only parts read so far) and compare its prompts and settings with the third-party code. Mark claims about outside critiques as unverified unless checked. State that the experiments ran as scripts outside the notebook. Install Jupyter in `.venv` and run the notebook top to bottom.
-3. Then the remaining unchecked items in `AGENTS.md`.
+2. A draft of `presentation.ipynb` exists (38 cells, runs end to end in a fresh venv). The user and teammate need to review it, fill in names and date, click through the replay controls in Jupyter, and time a ~20 minute run-through.
+3. Remaining unchecked items in `AGENTS.md`: approval, date, official-code check, timing, ITC submission.
 
 Waiting on the user: presentation date, both presenters' names, paper approval. The user also said on 2026-12-05 that they wanted "two things" and has described only the replication; ask about the second.
 
 ## In progress
-The notebook (see "Resume here"). The experiment run itself is complete.
+Review of the notebook draft by the team. Nothing is running.
 
 <!--progress-->
 Checkpoint 2026-12-05 15:47: All 160 main runs finished (2026-12-05 13:30). Further cut-off retries were skipped.
@@ -55,13 +55,16 @@ Run history (2026-12-05): started 01:41; 4B thinking done 03:10; 4B instruct don
 - Two public GitHub repos created, local folders initialised, files and `AGENTS.md` pushed. Verified by `git fetch` and `git status` on 2026-12-04: both clean and level with `origin/main` (before the HANDOFF.md files were written).
 - Read the lecture recording page in Notion for presentation guidance and added a scope section to this repo's `AGENTS.md`.
 - Added third-party puzzle code (NeurometricAI/illusion-of-thinking, Apache-2.0, unmodified) in `third_party/`, `experiments/run_hanoi.py`, `requirements.txt` and `WINDOWS_SETUP.md`. Dry run (optimal solver instead of a model) and plotting verified on the Mac; not tried on Windows or with Ollama. The run script joins multi-line move lists because the upstream parser only reads one line.
-- No notebook or README content has been written. Both READMEs are GitHub auto-generated stubs.
+- (Before 2026-12-05) no notebook or README content had been written.
 - 2026-12-05, Windows: `.venv` (Python 3.12.10), requirements installed, dry run passed, short real run with default server settings solved 6/6 (1-3 disks, 1 trial). Those rows were discarded because of the thinking-switch problem below and different server settings.
 - Added `--think {both,on,off}` and a `seconds` column to `experiments/run_hanoi.py`; added `experiments/run_overnight.py` and `experiments/build_page.py`; `.gitignore` now excludes `.venv/`, `__pycache__/`, `.handoff/`.
 - Installed Ollama 0.40.21 (portable zip, checksum verified, `%LOCALAPPDATA%\Programs\Ollama`) and pulled `qwen3:4b`, `qwen3:4b-instruct`, `qwen3:8b`.
 - Both 4B main grids and the 4B retries up to 5 disks completed (numbers in the checkpoint block above).
 - Added `experiments/scoring.py` (one offline scoring rule; fixed one correct instruct answer at 2 disks that the live script mis-read; raw CSVs keep live scores) and `experiments/export_results.py` (`results/export/`: all runs, summary, prompts, environment, figures, README). `results/preliminary/` keeps the early 6-run test.
 - Results page has a "How this differs from the original paper" table on its Results tab.
+- Notebook draft `presentation.ipynb`: five required sections with slide metadata, paper Figures 3, 4, 6 with attribution, own simulator/validator, results embedded in a hidden data cell, replay (ipywidgets), optional live demo switched off (`RUN_LIVE`; never run with `True`). It was generated once by a session scratch script; edit the notebook directly from now on.
+- Checked for the notebook: the third-party Tower of Hanoi prompt wording matches the paper's appendix A.2.1 (read and compared by eye; "botton" typo). Paper inconsistency noted: first failure at N=8 is ~move 40 (15%) in A.1 and ~move 50 (20%) in A.6.
+- Outside critique: A. Lawsen, arXiv:2506.09250v2, https://arxiv.org/abs/2506.09250 (read through a fetch agent's summary of the HTML; check quotes and numbers against the source before presenting).
 - Full run finished: 160 main runs and 10 retries. Added `results/export/moves.json` (per-run move lists) and a Replay tab on the results page; all 170 replays agree with the scores (checked in a headless browser and by script).
 - Of 54 unsolved main runs that gave a final move list, 51 contain an illegal move and 3 are legal but stop short of the goal.
 

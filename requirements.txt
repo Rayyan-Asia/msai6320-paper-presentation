@@ -1,2 +1,6 @@
 ollama>=0.5.1
 matplotlib
+# notebook
+jupyterlab
+ipykernel
+ipywidgets

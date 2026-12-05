@@ -46,14 +46,14 @@ So the minimum viable demo is a Tower of Hanoi simulator and move validator plus
 - [ ] Check the arXiv page for official code (none found in the PDF text or one web search).
 - [x] Get puzzle simulators: third-party Apache-2.0 code in `third_party/illusion_of_thinking/`; Hanoi run script in `experiments/run_hanoi.py` (dry run and plotting verified on the Mac).
 - [x] Run the small-model experiment on the Windows laptop (RTX 3060, 6 GB). Done 2026-12-05: 160 runs (Qwen3 4B, 4B instruct, 8B thinking on/off; 1-8 disks; 5 trials; 12,000-token cap). Data in `results/export/`; see `HANDOFF.md` for caveats.
-- [ ] Create the notebook skeleton with the five required sections.
-- [ ] Write the introduction and background.
-- [ ] Write the methodology (puzzle definitions, complexity measures, how answers and reasoning traces are verified).
-- [ ] Reproduce or redraw key figures with attribution.
-- [ ] Implement the minimum demo: Tower of Hanoi simulator, move validator, and a plot of optimal solution length (2^n - 1) vs disks. Optional: a small open-model run on Colab; other puzzles only if time allows.
-- [ ] Write the critical analysis (strengths, limitations such as output-length limits and puzzle representativeness, related work, future directions).
+- [x] Create the notebook skeleton with the five required sections. (`presentation.ipynb`)
+- [x] Write the introduction and background. (Draft; team to review.)
+- [x] Write the methodology (puzzle definitions, complexity measures, how answers and reasoning traces are verified). (Draft; team to review.)
+- [x] Reproduce or redraw key figures with attribution. (Paper Figures 3, 4, 6; draft.)
+- [x] Implement the minimum demo: simulator, validator, 2^n - 1 plot, saved local-model runs and replay.
+- [x] Write the critical analysis. (Draft; team to review.)
 - [ ] Time a full run-through (target 20 minutes).
-- [ ] Add a `requirements.txt` and confirm the notebook runs end to end from a clean environment.
+- [x] Add a `requirements.txt` and confirm the notebook runs end to end from a clean environment. (Fresh venv on Windows, 2026-12-05.)
 - [ ] Submit the notebook and supporting files through ITC.
 
 ## Working notes
